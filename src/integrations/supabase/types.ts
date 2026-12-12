@@ -958,6 +958,7 @@ export type Database = {
         Args: { _farm: string; _user: string }
         Returns: boolean
       }
+      my_farm_ids: { Args: Record<PropertyKey, never>; Returns: string[] }
     }
     Enums: {
       app_role: "farmer" | "agronomist" | "moderator" | "admin"

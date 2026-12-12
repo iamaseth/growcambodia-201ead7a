@@ -45,7 +45,7 @@ function computeRange(preset: Preset, custom: { from?: Date; to?: Date }) {
 }
 
 function Home() {
-  const { user, signOut } = useAuth();
+  const { user, loading: authLoading, signOut } = useAuth();
   const [preset, setPreset] = useState<Preset>("week");
   const [customFrom, setCustomFrom] = useState<Date | undefined>();
   const [customTo, setCustomTo] = useState<Date | undefined>();
@@ -53,6 +53,8 @@ function Home() {
   const feedQ = useQuery({
     queryKey: ["feed", range.from ?? "any", range.to ?? "any"],
     queryFn: () => fetchFeed({ from: range.from, to: range.to }),
+    // Community posts are readable by signed-in members only.
+    enabled: !!user,
   });
 
   return (
@@ -116,6 +118,15 @@ function Home() {
 
         <CommunityAdminFeed />
 
+        {!authLoading && !user && (
+          <Card className="p-8 text-center space-y-3">
+            <Sprout className="h-10 w-10 text-primary mx-auto" />
+            <p className="font-medium">Sign in to see community posts</p>
+            <p className="text-sm text-muted-foreground">Posts, crops and photos are shared with signed-in members only.</p>
+            <Link to="/auth"><Button size="sm"><LogIn className="mr-1 h-4 w-4" /> Sign in</Button></Link>
+          </Card>
+        )}
+        {feedQ.isError && <p className="text-sm text-destructive text-center py-8">Could not load posts. Please try again.</p>}
         {feedQ.isLoading && <p className="text-sm text-muted-foreground text-center py-8">Loading updates…</p>}
         {!feedQ.isLoading && feedQ.data && feedQ.data.length === 0 && (
           <Card className="p-8 text-center space-y-2">
