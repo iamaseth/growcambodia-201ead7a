@@ -76,7 +76,7 @@ export function MyCropsPanel() {
           <Sprout className="h-10 w-10 text-primary mx-auto" />
           <p className="font-medium">No plant listings yet</p>
           <p className="text-sm text-muted-foreground">
-            Tap "Post / add crop" below and choose "+ Add new plant" to start your first crop timeline.
+            Tap "Add a crop" above to start your first crop timeline.
           </p>
         </Card>
       )}
