@@ -32,6 +32,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           body?: string
@@ -77,6 +78,7 @@ export type Database = {
           sender_role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -105,6 +107,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           contribution_type: string
@@ -154,7 +157,7 @@ export type Database = {
           nutrition_tags: string[]
           preparation_notes: string | null
           region_text: string | null
-          research_sources: Json
+          research_sources: NonNullable<Json>
           safety_warning: string | null
           scientific_name: string | null
           season_text: string | null
@@ -165,6 +168,7 @@ export type Database = {
           use_tags: string[]
           verification_status: string
         }
+        ComputedFields: never
         Insert: {
           common_name: string
           created_at?: string
@@ -185,7 +189,7 @@ export type Database = {
           nutrition_tags?: string[]
           preparation_notes?: string | null
           region_text?: string | null
-          research_sources?: Json
+          research_sources?: NonNullable<Json>
           safety_warning?: string | null
           scientific_name?: string | null
           season_text?: string | null
@@ -216,7 +220,7 @@ export type Database = {
           nutrition_tags?: string[]
           preparation_notes?: string | null
           region_text?: string | null
-          research_sources?: Json
+          research_sources?: NonNullable<Json>
           safety_warning?: string | null
           scientific_name?: string | null
           season_text?: string | null
@@ -233,30 +237,31 @@ export type Database = {
         Row: {
           created_at: string
           crop_name: string
-          diseases: Json
+          diseases: NonNullable<Json>
           growing_conditions: string
           id: string
-          lifecycle: Json
+          lifecycle: NonNullable<Json>
           region: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           crop_name: string
-          diseases?: Json
+          diseases?: NonNullable<Json>
           growing_conditions: string
           id?: string
-          lifecycle?: Json
+          lifecycle?: NonNullable<Json>
           region?: string
           updated_at?: string
         }
         Update: {
           created_at?: string
           crop_name?: string
-          diseases?: Json
+          diseases?: NonNullable<Json>
           growing_conditions?: string
           id?: string
-          lifecycle?: Json
+          lifecycle?: NonNullable<Json>
           region?: string
           updated_at?: string
         }
@@ -275,6 +280,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           created_at?: string
@@ -326,6 +332,7 @@ export type Database = {
           user_id: string
           visit_type: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           created_at?: string
@@ -381,7 +388,7 @@ export type Database = {
           farm_id: string
           id: string
           image_urls: string[]
-          measurement_data: Json
+          measurement_data: NonNullable<Json>
           observations: string | null
           plant_log_id: string | null
           published_at: string | null
@@ -395,12 +402,13 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           farm_id: string
           id?: string
           image_urls?: string[]
-          measurement_data?: Json
+          measurement_data?: NonNullable<Json>
           observations?: string | null
           plant_log_id?: string | null
           published_at?: string | null
@@ -419,7 +427,7 @@ export type Database = {
           farm_id?: string
           id?: string
           image_urls?: string[]
-          measurement_data?: Json
+          measurement_data?: NonNullable<Json>
           observations?: string | null
           plant_log_id?: string | null
           published_at?: string | null
@@ -461,6 +469,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           created_at?: string
@@ -492,6 +501,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -531,6 +541,7 @@ export type Database = {
           suggested_scientific_name: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           accepted?: boolean
           body?: string | null
@@ -584,6 +595,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           common_name?: string | null
           confidence?: number | null
@@ -649,6 +661,7 @@ export type Database = {
           user_id: string
           variety: string | null
         }
+        ComputedFields: never
         Insert: {
           area_unit?: string | null
           area_value?: number | null
@@ -707,6 +720,7 @@ export type Database = {
           status: string
           update_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           details?: string | null
@@ -746,6 +760,7 @@ export type Database = {
           display_name: string | null
           id: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -773,6 +788,7 @@ export type Database = {
           post_type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           ai_thread_public?: boolean
           created_at?: string
@@ -828,6 +844,7 @@ export type Database = {
           update_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           author_name: string
           body: string
@@ -870,6 +887,7 @@ export type Database = {
           update_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           update_id: string
@@ -897,6 +915,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
