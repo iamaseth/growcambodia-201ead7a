@@ -9,51 +9,22 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as ReviewRouteImport } from './routes/review'
-import { Route as MyPlantsRouteImport } from './routes/my-plants'
-import { Route as MyFarmsRouteImport } from './routes/my-farms'
-import { Route as LibraryRouteImport } from './routes/library'
-import { Route as IdentifyRouteImport } from './routes/identify'
-import { Route as ChatRouteImport } from './routes/chat'
-import { Route as AuthRouteImport } from './routes/auth'
-import { Route as AdminFeedRouteImport } from './routes/admin-feed'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as PlantMemoryIdRouteImport } from './routes/plant-memory.$id'
+import { Route as AdminFeedRouteImport } from './routes/admin-feed'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ChatRouteImport } from './routes/chat'
+import { Route as IdentifyRouteImport } from './routes/identify'
+import { Route as LibraryRouteImport } from './routes/library'
+import { Route as MyFarmsRouteImport } from './routes/my-farms'
+import { Route as MyPlantsRouteImport } from './routes/my-plants'
+import { Route as ReviewRouteImport } from './routes/review'
+import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as LogLogIdRouteImport } from './routes/log.$logId'
+import { Route as PlantMemoryIdRouteImport } from './routes/plant-memory.$id'
 
-const ReviewRoute = ReviewRouteImport.update({
-  id: '/review',
-  path: '/review',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MyPlantsRoute = MyPlantsRouteImport.update({
-  id: '/my-plants',
-  path: '/my-plants',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MyFarmsRoute = MyFarmsRouteImport.update({
-  id: '/my-farms',
-  path: '/my-farms',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LibraryRoute = LibraryRouteImport.update({
-  id: '/library',
-  path: '/library',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const IdentifyRoute = IdentifyRouteImport.update({
-  id: '/identify',
-  path: '/identify',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ChatRoute = ChatRouteImport.update({
-  id: '/chat',
-  path: '/chat',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthRoute = AuthRouteImport.update({
-  id: '/auth',
-  path: '/auth',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminFeedRoute = AdminFeedRouteImport.update({
@@ -61,19 +32,54 @@ const AdminFeedRoute = AdminFeedRouteImport.update({
   path: '/admin-feed',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PlantMemoryIdRoute = PlantMemoryIdRouteImport.update({
-  id: '/plant-memory/$id',
-  path: '/plant-memory/$id',
+const ChatRoute = ChatRouteImport.update({
+  id: '/chat',
+  path: '/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IdentifyRoute = IdentifyRouteImport.update({
+  id: '/identify',
+  path: '/identify',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LibraryRoute = LibraryRouteImport.update({
+  id: '/library',
+  path: '/library',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MyFarmsRoute = MyFarmsRouteImport.update({
+  id: '/my-farms',
+  path: '/my-farms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MyPlantsRoute = MyPlantsRouteImport.update({
+  id: '/my-plants',
+  path: '/my-plants',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReviewRoute = ReviewRouteImport.update({
+  id: '/review',
+  path: '/review',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LogLogIdRoute = LogLogIdRouteImport.update({
   id: '/log/$logId',
   path: '/log/$logId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlantMemoryIdRoute = PlantMemoryIdRouteImport.update({
+  id: '/plant-memory/$id',
+  path: '/plant-memory/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -87,6 +93,7 @@ export interface FileRoutesByFullPath {
   '/my-farms': typeof MyFarmsRoute
   '/my-plants': typeof MyPlantsRoute
   '/review': typeof ReviewRoute
+  '/settings': typeof SettingsRoute
   '/log/$logId': typeof LogLogIdRoute
   '/plant-memory/$id': typeof PlantMemoryIdRoute
 }
@@ -100,6 +107,7 @@ export interface FileRoutesByTo {
   '/my-farms': typeof MyFarmsRoute
   '/my-plants': typeof MyPlantsRoute
   '/review': typeof ReviewRoute
+  '/settings': typeof SettingsRoute
   '/log/$logId': typeof LogLogIdRoute
   '/plant-memory/$id': typeof PlantMemoryIdRoute
 }
@@ -114,6 +122,7 @@ export interface FileRoutesById {
   '/my-farms': typeof MyFarmsRoute
   '/my-plants': typeof MyPlantsRoute
   '/review': typeof ReviewRoute
+  '/settings': typeof SettingsRoute
   '/log/$logId': typeof LogLogIdRoute
   '/plant-memory/$id': typeof PlantMemoryIdRoute
 }
@@ -129,6 +138,7 @@ export interface FileRouteTypes {
     | '/my-farms'
     | '/my-plants'
     | '/review'
+    | '/settings'
     | '/log/$logId'
     | '/plant-memory/$id'
   fileRoutesByTo: FileRoutesByTo
@@ -142,6 +152,7 @@ export interface FileRouteTypes {
     | '/my-farms'
     | '/my-plants'
     | '/review'
+    | '/settings'
     | '/log/$logId'
     | '/plant-memory/$id'
   id:
@@ -155,6 +166,7 @@ export interface FileRouteTypes {
     | '/my-farms'
     | '/my-plants'
     | '/review'
+    | '/settings'
     | '/log/$logId'
     | '/plant-memory/$id'
   fileRoutesById: FileRoutesById
@@ -169,59 +181,18 @@ export interface RootRouteChildren {
   MyFarmsRoute: typeof MyFarmsRoute
   MyPlantsRoute: typeof MyPlantsRoute
   ReviewRoute: typeof ReviewRoute
+  SettingsRoute: typeof SettingsRoute
   LogLogIdRoute: typeof LogLogIdRoute
   PlantMemoryIdRoute: typeof PlantMemoryIdRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/review': {
-      id: '/review'
-      path: '/review'
-      fullPath: '/review'
-      preLoaderRoute: typeof ReviewRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/my-plants': {
-      id: '/my-plants'
-      path: '/my-plants'
-      fullPath: '/my-plants'
-      preLoaderRoute: typeof MyPlantsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/my-farms': {
-      id: '/my-farms'
-      path: '/my-farms'
-      fullPath: '/my-farms'
-      preLoaderRoute: typeof MyFarmsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/library': {
-      id: '/library'
-      path: '/library'
-      fullPath: '/library'
-      preLoaderRoute: typeof LibraryRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/identify': {
-      id: '/identify'
-      path: '/identify'
-      fullPath: '/identify'
-      preLoaderRoute: typeof IdentifyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/chat': {
-      id: '/chat'
-      path: '/chat'
-      fullPath: '/chat'
-      preLoaderRoute: typeof ChatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin-feed': {
@@ -231,18 +202,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminFeedRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/plant-memory/$id': {
-      id: '/plant-memory/$id'
-      path: '/plant-memory/$id'
-      fullPath: '/plant-memory/$id'
-      preLoaderRoute: typeof PlantMemoryIdRouteImport
+    '/chat': {
+      id: '/chat'
+      path: '/chat'
+      fullPath: '/chat'
+      preLoaderRoute: typeof ChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/identify': {
+      id: '/identify'
+      path: '/identify'
+      fullPath: '/identify'
+      preLoaderRoute: typeof IdentifyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/library': {
+      id: '/library'
+      path: '/library'
+      fullPath: '/library'
+      preLoaderRoute: typeof LibraryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/my-farms': {
+      id: '/my-farms'
+      path: '/my-farms'
+      fullPath: '/my-farms'
+      preLoaderRoute: typeof MyFarmsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/my-plants': {
+      id: '/my-plants'
+      path: '/my-plants'
+      fullPath: '/my-plants'
+      preLoaderRoute: typeof MyPlantsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/review': {
+      id: '/review'
+      path: '/review'
+      fullPath: '/review'
+      preLoaderRoute: typeof ReviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/log/$logId': {
@@ -250,6 +263,13 @@ declare module '@tanstack/react-router' {
       path: '/log/$logId'
       fullPath: '/log/$logId'
       preLoaderRoute: typeof LogLogIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/plant-memory/$id': {
+      id: '/plant-memory/$id'
+      path: '/plant-memory/$id'
+      fullPath: '/plant-memory/$id'
+      preLoaderRoute: typeof PlantMemoryIdRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -265,6 +285,7 @@ const rootRouteChildren: RootRouteChildren = {
   MyFarmsRoute: MyFarmsRoute,
   MyPlantsRoute: MyPlantsRoute,
   ReviewRoute: ReviewRoute,
+  SettingsRoute: SettingsRoute,
   LogLogIdRoute: LogLogIdRoute,
   PlantMemoryIdRoute: PlantMemoryIdRoute,
 }

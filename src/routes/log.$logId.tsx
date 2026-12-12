@@ -17,7 +17,7 @@ import { formatDMY, formatRelativeAge } from "@/lib/date-format";
 export const Route = createFileRoute("/log/$logId")({
   component: LogView,
   notFoundComponent: () => <div className="p-8 text-center"><p>Plant log not found.</p><Link to="/" className="text-primary hover:underline">Back to feed</Link></div>,
-  errorComponent: ({ error, reset }) => { const router = useRouter(); return <div className="p-8 text-center space-y-3"><p>Couldn't load this log.</p><p className="text-xs text-muted-foreground">{error.message}</p><Button onClick={() => { router.invalidate(); reset(); }}>Try again</Button></div>; },
+  errorComponent: ({ error, reset }) => { const router = useRouter(); return <div className="p-8 text-center space-y-3"><p>Couldn't load this log.</p><p className="text-xs text-muted-foreground">{error instanceof Error ? error.message : "An unexpected error occurred."}</p><Button onClick={() => { router.invalidate(); reset(); }}>Try again</Button></div>; },
 });
 
 type GroupBy = "day" | "week" | "month";
